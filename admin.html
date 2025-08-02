@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin - Add Users</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .admin-container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 500px;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    button {
+      background-color: #333;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    button:hover {
+      background-color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+    <h2>Admin Panel - Add User</h2>
+    <input type="email" id="newEmail" placeholder="User Email" />
+    <input type="text" id="newPassword" placeholder="Password" />
+    <input type="number" id="validDays" placeholder="Validity in Days" />
+    <button onclick="addUser()">Add User</button>
+  </div>
+
+  <script>
+    function addUser() {
+      const email = document.getElementById("newEmail").value.trim();
+      const password = document.getElementById("newPassword").value.trim();
+      const days = parseInt(document.getElementById("validDays").value.trim());
+
+      if (!email || !password || isNaN(days)) {
+        alert("Please enter valid details.");
+        return;
+      }
+
+      const expiry = new Date().getTime() + days * 24 * 60 * 60 * 1000;
+      const user = { password, expiry };
+
+      localStorage.setItem(email, JSON.stringify(user));
+      alert(`User ${email} added for ${days} days.`);
+    }
+  </script>
+</body>
+</html>
